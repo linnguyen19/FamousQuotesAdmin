@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>CRUD Operations</title>
+        <link rel="stylesheet" href="/css/styles.css">
+    </head>
+    <body>
+        <h1> Update/Delete Quotes </h1>
+        
+        <% for (let i=0; i < quotes.length; i++) { %>
+            <a href="/quote/edit?quoteId=<%=quotes[i].quoteId%>">UPDATE</a>
+            
+            <a href="/quote/delete?quoteId=<%=quotes[i].quoteId%>">DELETE</a>
+            
+            <%=quotes[i].quote%>
+            <br>
+        
+        <% } %>
+
+    </body>
+    <footer>
+            <p>&copy; 2026 Linda Nguyen. All rights reserved.</p>
+            <p>This site is for academic purposes only.</p>
+            <p>CST 336 Internet Programming.</p>
+            <figure>
+                <img src="/img/csumblogo.jpg" alt="CSUMB Logo">
+            </figure>
+        </footer>
+</html>

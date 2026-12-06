@@ -1,0 +1,39 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CRUD Operations</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  
+  <h1>Updating Quote Data</h1>
+
+    <form method="POST" action="/quote/edit">
+        <input type="hidden" name="quoteId" value="<%=quoteInfo[0].quoteId%>">
+        
+        Quote:
+        <input type="text" name="quote" value="<%=quoteInfo[0].quote%>"><br>
+        
+        Author ID:
+        <input type="number" name="authorId" value="<%=quoteInfo[0].authorId%>"><br>
+
+        Category:
+        <input type="text" name="category" value="<%=quoteInfo[0].category%>"><br>
+
+        Likes:
+        <input type="number" name="likes" value="<%=quoteInfo[0].likes%>"><br>
+
+       <button>Update Quote</button>
+
+
+    </form>   
+</body>
+<footer>
+            <p>&copy; 2026 Linda Nguyen. All rights reserved.</p>
+            <p>This site is for academic purposes only.</p>
+            <p>CST 336 Internet Programming.</p>
+            <figure>
+                <img src="/img/csumblogo.jpg" alt="CSUMB Logo">
+            </figure>
+        </footer>
+</html>

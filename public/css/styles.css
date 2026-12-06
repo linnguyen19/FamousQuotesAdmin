@@ -1,0 +1,107 @@
+body {
+    background-color: #F0EAF5;
+    color: #233B53;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 10px;
+}
+
+h1 {
+    background-color: #412652;
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+h2 {
+    color: #412652;
+}
+
+form {
+    margin: 10px;
+    padding: 10px;
+}
+
+input {
+    padding: 8px;
+    margin: 8px;
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+
+input[type="text"] {
+    width: 300px;
+}
+
+input[type="date"] {
+    width: 150px;
+}
+
+input[type="radio"] {
+    margin: 10px;
+}
+
+textarea {
+    width: 300px;
+    height: 100px;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+select {
+    padding: 8px;
+    border-radius: 5px;
+}
+
+button {
+    background-color: #72578C;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #412652;
+}
+
+a {
+    color: #72578C;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 5px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+a[href*="/delete"] {
+    color: #B22222;
+}
+
+form[action*="/delete"] {
+    display: inline;
+    margin: 5px;
+    padding: 0;
+}
+
+form[action*="/delete"] button {
+    background-color: #B22222;
+}
+
+form[action*="/delete"] button:hover {
+    background-color: #8B0000;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+footer {
+    color: #72578C;
+    font-size: 12px;
+    margin-top: 30px;
+}

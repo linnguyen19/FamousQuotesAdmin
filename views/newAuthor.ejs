@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>CRUD Operations</title>
+        <link rel="stylesheet" href="/css/styles.css">
+    </head>
+    <body>
+
+    <h1>Adding a new Author</h1>
+
+    <form method="POST" action="/author/new">
+      First Name:
+      <input type="text" name="fName"><br>
+      Last Name:
+      <input type="text" name="lName"><br>
+      Date of Birth:
+      <input type="date" name="birthDate"><br>
+      Date of Death:
+      <input type="date" name="deathDate"><br>
+      Sex:
+      <input type="text" name="sex"><br>
+      Profession:
+      <input type="text" name="profession"><br>
+      Country:
+      <input type="text" name="country"><br>
+      Portrait:
+      <input type="text" name="portrait"><br>
+      Biography:
+      <input type="text" name="biography"><br>
+      <br>  
+      <button>Add Author</button>
+    </form>
+
+    <% if (typeof message != "undefined") { %>
+        <h3><%=message%></h3>
+    <% } %>
+
+    </body>
+    <footer>
+            <p>&copy; 2026 Linda Nguyen. All rights reserved.</p>
+            <p>This site is for academic purposes only.</p>
+            <p>CST 336 Internet Programming.</p>
+            <figure>
+                <img src="/img/csumblogo.jpg" alt="CSUMB Logo">
+            </figure>
+    </footer>
+</html>
