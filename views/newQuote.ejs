@@ -11,11 +11,19 @@
 
     <form method="POST" action="/quote/new">
       Quote:
-      <input type="text" name="quote"><br>
-      Author ID:
-      <input type="number" name="authorID"><br>
+      <input type="text" name="quote" required><br>
+      Author:
+      <select name="authorId" required>
+        <option value="">Select an Author</option>
+        <% for (let i=0; i < authors.length; i++) { %>
+            <option value="<%=authors[i].authorId%>">
+                <%=authors[i].firstName%>
+                <%=authors[i].lastName%>
+            </option>
+        <% } %>
+        </select><br>
       Category:
-      <input type="text" name="category"><br>
+      <input type="text" name="category" required><br>
       Likes:
       <input type="number" name="likes"><br>
       <button>Add Quote</button>

@@ -51,23 +51,35 @@ app.post("/author/new", async function(req, res){
 });
 
 //Display form for new quote
-app.get("/quote/new", (req, res) => {
-    res.render("newQuote");
+app.get("/quote/new", async function(req, res) {
+    let sql = `SELECT *
+               FROM q_authors
+               ORDER BY lastName`;
+
+    const [rows] = await pool.query(sql);
+    res.render("newQuote", {"authors":rows});
 })
 
 app.post("/quote/new", async function(req, res){
-  let quote = req.body.quote;
   let authorId = req.body.authorId;
   let category = req.body.category;
   let likes = req.body.likes;
   
   let sql = `INSERT INTO q_quotes
-             (quotes, authorId, category, likes)
+             (quote, authorId, category, likes)
               VALUES (?, ?, ?, ?)`;
   let params = [quote, authorId, category, likes];
   const [rows] = await pool.query(sql, params);
+
+  sql = `SELECT *
+         FROM q_authors
+         ORDER BY lastName`;
+
+  const [authors] = await pool.query(sql);
+
   res.render("newQuote", 
-             {"message": "Quote added!"});
+             {"message": "Quote added!",
+                "authors": authors});
 });
 
 
@@ -140,7 +152,7 @@ app.post("/quote/edit", async function(req, res){
             SET quote = ?,
             authorId = ?,
             category = ?,
-            likes = ?,
+            likes = ?
             WHERE quoteId =  ?`;
 
   let params = [req.body.quote, req.body.authorId,   
