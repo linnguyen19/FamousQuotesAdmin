@@ -61,6 +61,7 @@ app.get("/quote/new", async function(req, res) {
 })
 
 app.post("/quote/new", async function(req, res){
+  let quote = req.body.quote;
   let authorId = req.body.authorId;
   let category = req.body.category;
   let likes = req.body.likes;
